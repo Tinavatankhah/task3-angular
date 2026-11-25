@@ -1,0 +1,27 @@
+<div>
+  <div>
+    <form #form="ngForm" (ngSubmit)="submit(form)">
+      <!-- {{ form.valid }} -->
+      postId:
+      <input type="number" name="postId" [(ngModel)]="formData.postId" required />
+      id:
+      <input type="number" required name="id" [(ngModel)]="formData.id" />
+      name:
+      <input type="text" required maxlength="10" name="name" [(ngModel)]="formData.name" />
+
+      email: <input type="text" name="email" [(ngModel)]="formData.email" required email />
+      body:
+      <input type="text" name="body" [(ngModel)]="formData.body" required minlength="10" />
+      <button type="submit" [disabled]="form.invalid">submit</button>
+    </form>
+  </div>
+
+  <button (click)="show()">show</button>
+  <ul>
+    @if (comments != undefined) {
+      @for (comment of comments; track comment.id) {
+        <li>{{ comment.name }} <span>-</span> {{ comment.email }}</li>
+      }
+    }
+  </ul>
+</div>

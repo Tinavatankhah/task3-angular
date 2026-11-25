@@ -1,0 +1,17 @@
+*{
+    margin: 10px auto;
+    text-align: center;
+}
+input{
+    display: block;
+}
+li{
+    list-style: none;
+}
+span{
+    color: red;
+    padding: 20px;
+}
+.validation{
+    color: red;
+}

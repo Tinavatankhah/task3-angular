@@ -1,18 +1,41 @@
 <div>
   <div>
-    <form #form="ngForm" (ngSubmit)="submit(form)">
-      <!-- {{ form.valid }} -->
+    <form [formGroup]="commentForm" (ngSubmit)="submit()">
       postId:
-      <input type="number" name="postId" [(ngModel)]="formData.postId" required />
+      <input formControlName="postId" type="number" name="postId" />
       id:
-      <input type="number" required name="id" [(ngModel)]="formData.id" />
-      name:
-      <input type="text" required maxlength="10" name="name" [(ngModel)]="formData.name" />
+      <input formControlName="id" type="number" name="id" />
 
-      email: <input type="text" name="email" [(ngModel)]="formData.email" required email />
+      name:
+      <input formControlName="name" type="text" name="name" />
+      @if (commentForm.controls['name'].touched) {
+        @if (commentForm.controls['name'].errors?.['required']) {
+          <div class="validation">name is required</div>
+        }
+        @if (commentForm.controls['name'].errors?.['maxlength']) {
+          <div class="validation">name should be less than 10 character</div>
+        }
+      }
+      email: <input type="text" formControlName="email" name="email" />
+      @if (commentForm.controls['email'].touched) {
+        @if (commentForm.controls['email'].errors?.['required']) {
+          <div class="validation">email is required</div>
+        }
+        @if (commentForm.controls['email'].errors?.['email']) {
+          <div class="validation">enter a valid email</div>
+        }
+      }
       body:
-      <input type="text" name="body" [(ngModel)]="formData.body" required minlength="10" />
-      <button type="submit" [disabled]="form.invalid">submit</button>
+      <input type="text" formControlName="body" name="body" />
+      @if (commentForm.controls['body'].touched) {
+        @if (commentForm.controls['body'].errors?.['required']) {
+          <div class="validation">body is required</div>
+        }
+        @if (commentForm.controls['body'].errors?.['minlength']) {
+          <div class="validation">body should be more than 10 character</div>
+        }
+      }
+      <button type="submit" [disabled]="commentForm.invalid">submit</button>
     </form>
   </div>
 
